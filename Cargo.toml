@@ -1,0 +1,10 @@
+[package]
+name = "chat_box"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+broadcast = "0.1.0"
+futures-util = "0.3.33"
+tokio = { version = "1.53.0", features = ["full"] }
+warp = "0.4.3"
