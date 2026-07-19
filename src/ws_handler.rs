@@ -1,3 +1,8 @@
+use futures_util::{SinkExt, StreamExt};
+use std::sync::{Arc, Mutex};
+use tokio::sync::broadcast;
+use warp::ws::{Message, WebSocket};
+
 pub async fn handle_connection(ws: WebSocket, tx: Arc<Mutex<broadcast::Sender<String>>>) {
     let (mut ws_sender, mut ws_receiver) = ws.split();
     let mut rx = tx.lock().unwrap().subscribe();
@@ -12,10 +17,7 @@ pub async fn handle_connection(ws: WebSocket, tx: Arc<Mutex<broadcast::Sender<St
         match result {
             Ok(message) => {
                 if let Ok(text) = message.to_str() {
-                    tx.lock()
-                        .unwrap()
-                        .send(text.to_string())
-                        .expect("Failed to broadcast message");
+                    let _ = tx.lock().unwrap().send(text.to_string());
                 }
             }
             Err(e) => break,
