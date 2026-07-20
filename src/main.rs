@@ -14,8 +14,9 @@ async fn main() {
             let tx = tx_ws.clone();
             ws.on_upgrade(move |websocket| ws_handler::handle_connection(websocket, tx))
         });
-    let index_route = warp::path::end().and(warp::fs::file("./static/index.html"));
+    // let index_route = warp::path::end().and(warp::fs::file("./static/index.html"));
+    let static_files = warp::fs::dir("./static");
 
-    let routes = index_route.or(ws_route);
+    let routes = static_files.or(ws_route);
     warp::serve(routes).run(([127, 0, 0, 1], 8080)).await;
 }
