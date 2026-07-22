@@ -1,6 +1,13 @@
-const ws = new WebSocket('ws://127.0.0.1:8080/ws');
+// const ws = new WebSocket('ws://127.0.0.1:8080/ws');
 const messages = document.getElementById('messages');
 const input = document.getElementById('input');
+const room = "general"; // hardcode for now
+const ws = new WebSocket(`ws://127.0.0.1:8080/ws/${room}`);
+const username = prompt("Your name:") || "anonymous";
+
+ws.onopen = () => {
+  ws.send(username); // this becomes the first message the server reads as the username
+};
 
 function addMessage(text, isOwn = false) {
   const msg = document.createElement('div');
