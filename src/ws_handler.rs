@@ -1,8 +1,8 @@
 use crate::client::{Client, build_client};
 use dashmap::DashMap;
 use futures_util::{SinkExt, StreamExt};
-use std::sync::{Arc, Mutex};
-use tokio::sync::{broadcast, mpsc};
+use std::sync::Arc;
+use tokio::sync::mpsc;
 use warp::ws::{Message, WebSocket};
 
 pub async fn handle_connection(ws: WebSocket, clients: Arc<DashMap<usize, Client>>, id: usize) {
